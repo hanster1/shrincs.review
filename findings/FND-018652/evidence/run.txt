@@ -1,0 +1,7 @@
+CASE1_PRE_CHECK: CAUGHT (StoreHardLinked(nlink=2))
+CASE2_CURRENT_RACE: nlink_before_rename=2 | after_rename live_nlink=1 backup_nlink=1 same_ino=False
+CASE2_CURRENT_RACE: subsequent check_store_file(live) PASSED
+CASE2_CURRENT_RACE: open_store(backup) PASSED with stale next=0
+CASE3_FIXED_RACE: post_rename old_handle_nlink=1 -> CAUGHT (StoreHardLinked; counter burned, not returned)
+CASE4_FIXED_CLEAN: post_rename old_handle_nlink=0 -> OK (counter returned)
+CASE5_POST_RENAME_LINK: CAUGHT on next reserve (StoreHardLinked(nlink=2))
